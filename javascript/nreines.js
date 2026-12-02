@@ -63,13 +63,23 @@ function main() {
 
     /* Le chronomètre entoure UNIQUEMENT l'algorithme. */
     const debut = performance.now();
-    if (nom_algorithme === "naif") {
-        resultat = naif.resoudre_naif(taille_parking, mode_tout, colonne_de_la_ligne);
-    } else if (nom_algorithme === "tableaux") {
-        resultat = tableaux.resoudre_tableaux(taille_parking, mode_tout, colonne_de_la_ligne);
-    } else {
-        /* Seul minconflits reste possible (vérifié plus haut). */
-        resultat = minconflits.resoudre_minconflits(taille_parking, colonne_de_la_ligne);
+    try {
+        if (nom_algorithme === "naif") {
+            resultat = naif.resoudre_naif(taille_parking, mode_tout, colonne_de_la_ligne);
+        } else if (nom_algorithme === "tableaux") {
+            resultat = tableaux.resoudre_tableaux(taille_parking, mode_tout, colonne_de_la_ligne);
+        } else {
+            /* Seul minconflits reste possible (vérifié plus haut). */
+            resultat = minconflits.resoudre_minconflits(taille_parking, colonne_de_la_ligne);
+        }
+    } catch (probleme) {
+        /* Node limite le nombre d'appels récursifs imbriqués (quelques milliers) :
+           au-delà, il lance une RangeError. Le backtracking s'appelle une fois par
+           ligne, donc un très grand N peut l'atteindre. On s'arrête proprement. */
+        if (probleme instanceof RangeError) {
+            commun.erreur("pile d'appels depassee : N trop grand pour le backtracking en JavaScript");
+        }
+        throw probleme;
     }
     const duree = performance.now() - debut;
 
