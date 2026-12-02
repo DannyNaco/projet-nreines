@@ -1,0 +1,32 @@
+# Cas de test du vérificateur : <N> <fichier contenant le placement>
+# Les versions C et JavaScript doivent donner la même sortie et le même code de retour.
+#
+# Lancement (depuis la racine du dépôt, après "make" dans c/) :
+#   python3 scripts/comparer.py --cmd1 "c/verificateur" --cmd2 "node javascript/verificateur.js" --cas tests/cas_verificateur.txt
+
+# Placements valides
+1 tests/placements/valide_1.txt
+4 tests/placements/valide_4.txt
+8 tests/placements/valide_8.txt
+1000 tests/placements/minconflits_1000.txt
+10000 tests/placements/minconflits_10000.txt
+
+# Placements invalides (INVALIDE, code 1)
+4 tests/placements/invalide_colonne.txt
+4 tests/placements/invalide_diagonale_gauche.txt
+4 tests/placements/invalide_diagonale_droite.txt
+8 tests/placements/invalide_hors_parking.txt
+4 tests/placements/invalide_texte.txt
+4 tests/placements/invalide_trop_court.txt
+999 tests/placements/minconflits_1000.txt
+2 tests/placements/aucune_solution.txt
+4 tests/placements/vide.txt
+
+# Entrées invalides (ERREUR, code 1)
+4
+0 tests/placements/valide_4.txt
+abc tests/placements/valide_4.txt
+4 tests/placements/absent.txt
+4 tests/placements/valide_4.txt en_trop
+# Un dossier à la place d'un fichier : lu comme un fichier vide dans les deux langages
+4 tests
