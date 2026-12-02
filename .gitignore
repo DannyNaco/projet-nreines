@@ -13,5 +13,6 @@ docs/00_Partie_commune (1).pdf
 *.o
 .DS_Store
 c/nreines
+c/verificateur
 c/exemple
 c/lanceur_memoire
