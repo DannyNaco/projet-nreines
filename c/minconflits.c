@@ -10,8 +10,12 @@
  * 3. Après N x DEPLACEMENTS_PAR_LIGNE déplacements sans succès, on recommence
  *    avec un nouveau placement au hasard (au plus NOMBRE_MAX_ESSAIS fois).
  *
- * Pour compter les conflits d'une case, on parcourt toutes les autres
- * caméras (coût N). Un déplacement coûte donc de l'ordre de N x N opérations.
+ * Optimisation : trois tableaux de compteurs disent combien de caméras se
+ * trouvent dans chaque colonne et sur chaque diagonale (mêmes numéros de
+ * diagonales que tableaux.c). Compter les conflits d'une case ne coûte plus
+ * que trois lectures de tableau, au lieu de parcourir toutes les caméras.
+ * Un déplacement coûte donc de l'ordre de N opérations (au lieu de N x N).
+ * Les tirages au hasard sont les mêmes qu'avant : le résultat ne change pas.
  */
 
 #include "constantes.h"
@@ -24,26 +28,40 @@ static int *colonne_de;
 static int lignes_en_conflit[TAILLE_MAX];
 static int meilleures_colonnes[TAILLE_MAX];
 
-/* Valeur absolue, écrite à la main. */
-static int valeur_absolue(int nombre)
+/* Nombre de caméras dans chaque colonne et sur chaque diagonale. */
+static int nombre_dans_colonne[TAILLE_MAX];
+static int nombre_dans_diagonale_gauche[2 * TAILLE_MAX - 1];
+static int nombre_dans_diagonale_droite[2 * TAILLE_MAX - 1];
+
+/* Pose la caméra de la ligne dans la colonne donnée et met les compteurs à jour. */
+static void poser_camera(int ligne, int colonne)
 {
-    if (nombre < 0) {
-        return -nombre;
-    }
-    return nombre;
+    colonne_de[ligne] = colonne;
+    nombre_dans_colonne[colonne]++;
+    nombre_dans_diagonale_gauche[ligne + colonne]++;
+    nombre_dans_diagonale_droite[ligne - colonne + taille - 1]++;
+}
+
+/* Retire la caméra de la ligne et met les compteurs à jour. */
+static void retirer_camera(int ligne)
+{
+    int colonne = colonne_de[ligne];
+    nombre_dans_colonne[colonne]--;
+    nombre_dans_diagonale_gauche[ligne + colonne]--;
+    nombre_dans_diagonale_droite[ligne - colonne + taille - 1]--;
 }
 
 /* Nombre de caméras des AUTRES lignes qui attaquent la case (ligne, colonne). */
 static int compter_conflits(int ligne, int colonne)
 {
-    int conflits = 0;
-    for (int l = 0; l < taille; l++) {
-        if (l != ligne) {
-            int c = colonne_de[l];
-            if (c == colonne || valeur_absolue(c - colonne) == valeur_absolue(l - ligne)) {
-                conflits++;
-            }
-        }
+    int conflits = nombre_dans_colonne[colonne]
+                   + nombre_dans_diagonale_gauche[ligne + colonne]
+                   + nombre_dans_diagonale_droite[ligne - colonne + taille - 1];
+
+    /* Si la caméra de la ligne est sur cette case, elle s'est comptée elle-même
+       trois fois (sa colonne et ses deux diagonales) : on la retire. */
+    if (colonne_de[ligne] == colonne) {
+        conflits = conflits - 3;
     }
     return conflits;
 }
@@ -82,7 +100,9 @@ static void deplacer_vers_meilleure_colonne(int ligne)
     }
 
     /* Égalité : on tire au hasard une des meilleures colonnes. */
-    colonne_de[ligne] = meilleures_colonnes[entier_au_hasard(nombre_meilleures)];
+    int nouvelle_colonne = meilleures_colonnes[entier_au_hasard(nombre_meilleures)];
+    retirer_camera(ligne);
+    poser_camera(ligne, nouvelle_colonne);
 }
 
 long long resoudre_minconflits(int taille_parking, int colonne_de_la_ligne[],
@@ -96,9 +116,16 @@ long long resoudre_minconflits(int taille_parking, int colonne_de_la_ligne[],
     initialiser_hasard(GRAINE);
 
     for (int essai = 0; essai < NOMBRE_MAX_ESSAIS; essai++) {
-        /* Placement complet au hasard : une caméra par ligne. */
+        /* Compteurs remis à zéro, puis placement complet au hasard. */
+        for (int i = 0; i < taille; i++) {
+            nombre_dans_colonne[i] = 0;
+        }
+        for (int i = 0; i < 2 * taille - 1; i++) {
+            nombre_dans_diagonale_gauche[i] = 0;
+            nombre_dans_diagonale_droite[i] = 0;
+        }
         for (int ligne = 0; ligne < taille; ligne++) {
-            colonne_de[ligne] = entier_au_hasard(taille);
+            poser_camera(ligne, entier_au_hasard(taille));
         }
 
         /* Réparation, tant qu'il reste des conflits et des déplacements autorisés. */
