@@ -15,7 +15,7 @@
  *     NOEUDS <nombre>
  *
  * Compilation (depuis le dossier c/) :
- *     gcc -std=c11 -O2 -Wall -Wextra -o nreines nreines.c naif.c tableaux.c commun.c
+ *     gcc -std=c11 -O2 -Wall -Wextra -o nreines nreines.c naif.c tableaux.c minconflits.c hasard.c commun.c
  */
 
 #include <stdio.h>
@@ -26,6 +26,7 @@
 #include "constantes.h"
 #include "naif.h"
 #include "tableaux.h"
+#include "minconflits.h"
 
 int main(int argc, char *argv[])
 {
@@ -78,8 +79,9 @@ int main(int argc, char *argv[])
         nombre_solutions = resoudre_tableaux((int)taille_parking, mode_tout,
                                              colonne_de_la_ligne, &nombre_noeuds);
     } else {
-        /* L'approche minconflits sera ajoutée par Dev 2. */
-        erreur("algorithme pas encore disponible : %s", nom_algorithme);
+        /* Seul minconflits reste possible (vérifié plus haut). */
+        nombre_solutions = resoudre_minconflits((int)taille_parking,
+                                                colonne_de_la_ligne, &nombre_noeuds);
     }
     duree = chrono_ms() - debut;
 
