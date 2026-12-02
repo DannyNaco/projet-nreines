@@ -1,0 +1,4 @@
+# Programme vide : mémoire de base de chaque langage (aucun argument utile)
+#   python3 scripts/mesurer.py --cmd "c/vide" --langage C --cas bench/cas_vide.txt --sortie results/vide.csv
+#   python3 scripts/mesurer.py --cmd "node javascript/vide.js" --langage JavaScript --echauffement 3 --cas bench/cas_vide.txt --sortie results/vide.csv
+vide

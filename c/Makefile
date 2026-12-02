@@ -10,7 +10,7 @@
 CC = gcc
 CFLAGS = -std=c11 -O2 -Wall -Wextra
 
-tout: nreines verificateur exemple lanceur_memoire
+tout: nreines verificateur vide exemple lanceur_memoire
 
 # Notre programme : sujet D, placement de caméras
 nreines: nreines.c naif.c tableaux.c minconflits.c hasard.c commun.c \
@@ -21,6 +21,10 @@ nreines: nreines.c naif.c tableaux.c minconflits.c hasard.c commun.c \
 verificateur: verificateur.c commun.c commun.h constantes.h
 	$(CC) $(CFLAGS) -o verificateur verificateur.c commun.c
 
+# Programme vide : mémoire de base du C pour les mesures
+vide: vide.c
+	$(CC) $(CFLAGS) -o vide vide.c
+
 exemple: exemple.c commun.c commun.h
 	$(CC) $(CFLAGS) -o exemple exemple.c commun.c
 
@@ -30,4 +34,4 @@ lanceur_memoire: lanceur_memoire.c
 	$(CC) $(CFLAGS) -o lanceur_memoire lanceur_memoire.c
 
 clean:
-	rm -f nreines nreines.exe verificateur verificateur.exe exemple exemple.exe lanceur_memoire
+	rm -f nreines nreines.exe verificateur verificateur.exe vide vide.exe exemple exemple.exe lanceur_memoire

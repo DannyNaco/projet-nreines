@@ -1,0 +1,53 @@
+# Cas de mesure du sujet D : <algorithme> <N> [tout]
+#
+# Lancement (depuis la racine du dépôt, après "make" dans c/) :
+#   python3 scripts/mesurer.py --cmd "c/nreines" --langage C --cas bench/cas_mesures.txt --sortie results/mesures.csv
+#   python3 scripts/mesurer.py --cmd "node javascript/nreines.js" --langage JavaScript --echauffement 3 --cas bench/cas_mesures.txt --sortie results/mesures.csv
+# Min-conflits sur les grands parkings (100 à 10 000) : voir bench/cas_minconflits.txt.
+
+# Un placement : tailles du sujet (8 à 32)
+naif 8
+naif 12
+naif 16
+naif 20
+naif 24
+naif 28
+naif 32
+tableaux 8
+tableaux 12
+tableaux 16
+tableaux 20
+tableaux 24
+tableaux 28
+tableaux 32
+minconflits 8
+minconflits 12
+minconflits 16
+minconflits 20
+minconflits 24
+minconflits 28
+minconflits 32
+
+# Tous les placements : tailles du sujet (4 à 14)
+naif 4 tout
+naif 5 tout
+naif 6 tout
+naif 7 tout
+naif 8 tout
+naif 9 tout
+naif 10 tout
+naif 11 tout
+naif 12 tout
+naif 13 tout
+naif 14 tout
+tableaux 4 tout
+tableaux 5 tout
+tableaux 6 tout
+tableaux 7 tout
+tableaux 8 tout
+tableaux 9 tout
+tableaux 10 tout
+tableaux 11 tout
+tableaux 12 tout
+tableaux 13 tout
+tableaux 14 tout
