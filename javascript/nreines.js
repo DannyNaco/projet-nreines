@@ -14,11 +14,10 @@
  *     NOEUDS <nombre>
  */
 
+const constantes = require("./constantes.js");
 const naif = require("./naif.js");
 const tableaux = require("./tableaux.js");
-
-/* Taille maximale du parking acceptée par le programme. */
-const TAILLE_MAX = 10000;
+const minconflits = require("./minconflits.js");
 
 /* Affiche "ERREUR " suivi du message sur stderr, puis arrête avec le code 1
    (comme erreur() du kit en C). */
@@ -86,8 +85,8 @@ function main() {
 
     /* On vérifie que N est un entier compris entre 1 et TAILLE_MAX. */
     const taille_parking = texte_vers_entier(argv[2]);
-    if (taille_parking === null || taille_parking < 1 || taille_parking > TAILLE_MAX) {
-        erreur("N doit etre un entier entre 1 et " + TAILLE_MAX + " : " + argv[2]);
+    if (taille_parking === null || taille_parking < 1 || taille_parking > constantes.TAILLE_MAX) {
+        erreur("N doit etre un entier entre 1 et " + constantes.TAILLE_MAX + " : " + argv[2]);
     }
 
     /* La seule option possible est "tout". */
@@ -113,8 +112,8 @@ function main() {
     } else if (nom_algorithme === "tableaux") {
         resultat = tableaux.resoudre_tableaux(taille_parking, mode_tout, colonne_de_la_ligne);
     } else {
-        /* L'approche minconflits sera ajoutée par Dev 2. */
-        erreur("algorithme pas encore disponible : " + nom_algorithme);
+        /* Seul minconflits reste possible (vérifié plus haut). */
+        resultat = minconflits.resoudre_minconflits(taille_parking, colonne_de_la_ligne);
     }
     const duree = performance.now() - debut;
 
