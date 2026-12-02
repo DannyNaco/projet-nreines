@@ -62,3 +62,16 @@ tableaux 4 tout
 tableaux 0
 tableaux abc
 tableaux 8 toto
+
+# Approfondissement (E3) : min-conflits
+# Même générateur et même graine en C et en JavaScript : même placement attendu.
+minconflits 1
+minconflits 2
+minconflits 3
+minconflits 4
+minconflits 8
+minconflits 12
+minconflits 100
+minconflits 500
+minconflits 0
+minconflits abc
