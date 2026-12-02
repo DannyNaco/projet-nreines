@@ -1,0 +1,45 @@
+# Un cas par ligne : <algorithme> <N> [tout]
+# Les versions C et JavaScript doivent donner la même sortie (stdout)
+# et le même code de retour.
+#
+# Lancement (depuis la racine du dépôt, après "make" dans c/) :
+#   python3 scripts/comparer.py --cmd1 "c/nreines" --cmd2 "node javascript/nreines.js" --cas tests/cas_tests.txt
+
+# Cas normaux : un placement
+naif 8
+naif 12
+naif 16
+# Cas normaux : tous les placements
+naif 6 tout
+naif 8 tout
+naif 10 tout
+
+# Cas limites du sujet
+naif 1
+naif 2
+naif 3
+naif 1 tout
+naif 2 tout
+naif 3 tout
+naif 4
+naif 4 tout
+
+# Entrées valides écrites autrement (même règle de lecture de N en C et en JS)
+naif +8
+naif 08
+naif " 8"
+
+# Entrées invalides (code 1 attendu dans les deux versions)
+naif 0
+naif -5
+naif abc
+naif 8.5
+naif ""
+naif "8 "
+naif 10001
+naif 99999999999999999999
+naif 8 toto
+inconnu 8
+minconflits 8 tout
+naif
+naif 8 tout en_trop
