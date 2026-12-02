@@ -1,0 +1,16 @@
+# Cas de mesure de min-conflits, avant et après l'optimisation (mêmes cas).
+# Un placement seulement : min-conflits ne sait pas compter tous les placements.
+#
+# Lancement (depuis la racine du dépôt, après "make" dans c/).
+# results/minconflits_avant.csv a été mesuré sur la version d'avant l'optimisation
+# (commit "E3 : min-conflits en C" et "E3 : min-conflits en JavaScript"),
+# results/minconflits_apres.csv sur la version optimisée, avec ces commandes :
+#   python3 scripts/mesurer.py --cmd "c/nreines" --langage C --cas bench/cas_minconflits.txt --sortie results/minconflits_apres.csv
+#   python3 scripts/mesurer.py --cmd "node javascript/nreines.js" --langage JavaScript --echauffement 3 --cas bench/cas_minconflits.txt --sortie results/minconflits_apres.csv
+minconflits 100
+minconflits 200
+minconflits 500
+minconflits 1000
+minconflits 2000
+minconflits 5000
+minconflits 10000

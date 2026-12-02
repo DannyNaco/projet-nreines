@@ -1,0 +1,15 @@
+langage,cas,statut,mesure,mediane_ms,min_ms,max_ms,duree_totale_mediane_ms,memoire_pic_ko,repetitions
+C,minconflits 100,OK,TEMPS_MS,1.132,1.119,1.265,4.546,1328,5
+C,minconflits 200,OK,TEMPS_MS,9.733,9.632,9.836,19.429,1280,5
+C,minconflits 500,OK,TEMPS_MS,115.809,115.512,115.871,131.610,1328,5
+C,minconflits 1000,OK,TEMPS_MS,723.261,720.699,732.403,732.954,1328,5
+C,minconflits 2000,OK,TEMPS_MS,5468.357,5434.428,5563.841,5512.579,1328,5
+C,minconflits 5000,DEPASSEMENT,,,,,,,0
+C,minconflits 10000,DEPASSEMENT,,,,,,,0
+JavaScript,minconflits 100,OK,TEMPS_MS,5.495,5.363,5.582,39.695,45280,5
+JavaScript,minconflits 200,OK,TEMPS_MS,31.736,31.679,31.798,76.710,45248,5
+JavaScript,minconflits 500,OK,TEMPS_MS,379.210,377.491,379.468,406.709,45088,5
+JavaScript,minconflits 1000,OK,TEMPS_MS,2495.267,2491.717,2502.430,2549.438,45744,5
+JavaScript,minconflits 2000,OK,TEMPS_MS,18578.138,18288.657,19113.715,18614.142,46640,5
+JavaScript,minconflits 5000,DEPASSEMENT,,,,,,,0
+JavaScript,minconflits 10000,DEPASSEMENT,,,,,,,0
