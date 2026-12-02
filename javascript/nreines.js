@@ -15,6 +15,7 @@
  */
 
 const naif = require("./naif.js");
+const tableaux = require("./tableaux.js");
 
 /* Taille maximale du parking acceptée par le programme. */
 const TAILLE_MAX = 10000;
@@ -109,8 +110,10 @@ function main() {
     const debut = performance.now();
     if (nom_algorithme === "naif") {
         resultat = naif.resoudre_naif(taille_parking, mode_tout, colonne_de_la_ligne);
+    } else if (nom_algorithme === "tableaux") {
+        resultat = tableaux.resoudre_tableaux(taille_parking, mode_tout, colonne_de_la_ligne);
     } else {
-        /* Les approches tableaux et minconflits seront ajoutées par Dev 3 et Dev 2. */
+        /* L'approche minconflits sera ajoutée par Dev 2. */
         erreur("algorithme pas encore disponible : " + nom_algorithme);
     }
     const duree = performance.now() - debut;
