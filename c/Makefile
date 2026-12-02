@@ -10,7 +10,11 @@
 CC = gcc
 CFLAGS = -std=c11 -O2 -Wall -Wextra
 
-tout: exemple lanceur_memoire
+tout: nreines exemple lanceur_memoire
+
+# Notre programme : sujet D, placement de caméras
+nreines: nreines.c naif.c commun.c naif.h commun.h
+	$(CC) $(CFLAGS) -o nreines nreines.c naif.c commun.c
 
 exemple: exemple.c commun.c commun.h
 	$(CC) $(CFLAGS) -o exemple exemple.c commun.c
@@ -21,4 +25,4 @@ lanceur_memoire: lanceur_memoire.c
 	$(CC) $(CFLAGS) -o lanceur_memoire lanceur_memoire.c
 
 clean:
-	rm -f exemple exemple.exe lanceur_memoire
+	rm -f nreines nreines.exe exemple exemple.exe lanceur_memoire
