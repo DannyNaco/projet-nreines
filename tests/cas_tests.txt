@@ -43,3 +43,22 @@ inconnu 8
 minconflits 8 tout
 naif
 naif 8 tout en_trop
+
+# Approche tableaux (E2) : mêmes cas que naif
+tableaux 8
+tableaux 12
+tableaux 16
+tableaux 6 tout
+tableaux 8 tout
+tableaux 10 tout
+tableaux 1
+tableaux 2
+tableaux 3
+tableaux 1 tout
+tableaux 2 tout
+tableaux 3 tout
+tableaux 4
+tableaux 4 tout
+tableaux 0
+tableaux abc
+tableaux 8 toto
