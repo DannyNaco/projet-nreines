@@ -1,0 +1,44 @@
+cas,noeuds
+naif 8,113
+naif 12,261
+naif 16,10052
+naif 20,199635
+naif 24,411608
+naif 28,3006298
+naif 32,87491425
+tableaux 8,113
+tableaux 12,261
+tableaux 16,10052
+tableaux 20,199635
+tableaux 24,411608
+tableaux 28,3006298
+tableaux 32,87491425
+minconflits 8,88
+minconflits 12,156
+minconflits 16,21
+minconflits 20,140
+minconflits 24,36
+minconflits 28,46
+minconflits 32,273
+naif 4 tout,16
+naif 5 tout,53
+naif 6 tout,152
+naif 7 tout,551
+naif 8 tout,2056
+naif 9 tout,8393
+naif 10 tout,35538
+naif 11 tout,166925
+naif 12 tout,856188
+naif 13 tout,4674889
+naif 14 tout,27358552
+tableaux 4 tout,16
+tableaux 5 tout,53
+tableaux 6 tout,152
+tableaux 7 tout,551
+tableaux 8 tout,2056
+tableaux 9 tout,8393
+tableaux 10 tout,35538
+tableaux 11 tout,166925
+tableaux 12 tout,856188
+tableaux 13 tout,4674889
+tableaux 14 tout,27358552
