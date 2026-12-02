@@ -15,7 +15,7 @@
  *     NOEUDS <nombre>
  *
  * Compilation (depuis le dossier c/) :
- *     gcc -std=c11 -O2 -Wall -Wextra -o nreines nreines.c naif.c commun.c
+ *     gcc -std=c11 -O2 -Wall -Wextra -o nreines nreines.c naif.c tableaux.c commun.c
  */
 
 #include <stdio.h>
@@ -23,10 +23,9 @@
 #include <string.h>
 
 #include "commun.h"
+#include "constantes.h"
 #include "naif.h"
-
-/* Taille maximale du parking acceptée par le programme. */
-#define TAILLE_MAX 10000
+#include "tableaux.h"
 
 int main(int argc, char *argv[])
 {
@@ -75,8 +74,11 @@ int main(int argc, char *argv[])
     if (strcmp(nom_algorithme, "naif") == 0) {
         nombre_solutions = resoudre_naif((int)taille_parking, mode_tout,
                                          colonne_de_la_ligne, &nombre_noeuds);
+    } else if (strcmp(nom_algorithme, "tableaux") == 0) {
+        nombre_solutions = resoudre_tableaux((int)taille_parking, mode_tout,
+                                             colonne_de_la_ligne, &nombre_noeuds);
     } else {
-        /* Les approches tableaux et minconflits seront ajoutées par Dev 3 et Dev 2. */
+        /* L'approche minconflits sera ajoutée par Dev 2. */
         erreur("algorithme pas encore disponible : %s", nom_algorithme);
     }
     duree = chrono_ms() - debut;

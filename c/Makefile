@@ -13,8 +13,8 @@ CFLAGS = -std=c11 -O2 -Wall -Wextra
 tout: nreines exemple lanceur_memoire
 
 # Notre programme : sujet D, placement de caméras
-nreines: nreines.c naif.c commun.c naif.h commun.h
-	$(CC) $(CFLAGS) -o nreines nreines.c naif.c commun.c
+nreines: nreines.c naif.c tableaux.c commun.c naif.h tableaux.h commun.h constantes.h
+	$(CC) $(CFLAGS) -o nreines nreines.c naif.c tableaux.c commun.c
 
 exemple: exemple.c commun.c commun.h
 	$(CC) $(CFLAGS) -o exemple exemple.c commun.c
