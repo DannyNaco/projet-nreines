@@ -8,6 +8,9 @@
  *    (en cas d'égalité, au hasard parmi les meilleures).
  * 3. Après N x DEPLACEMENTS_PAR_LIGNE déplacements sans succès, on recommence
  *    avec un nouveau placement au hasard (au plus NOMBRE_MAX_ESSAIS fois).
+ *
+ * Optimisation : trois tableaux de compteurs (colonnes et diagonales) donnent
+ * le nombre de conflits d'une case en trois lectures de tableau.
  */
 
 const constantes = require("./constantes.js");
@@ -19,24 +22,37 @@ let colonne_de = [];
 let lignes_en_conflit = [];
 let meilleures_colonnes = [];
 
-/* Valeur absolue, écrite à la main. */
-function valeur_absolue(nombre) {
-    if (nombre < 0) {
-        return -nombre;
-    }
-    return nombre;
+/* Nombre de caméras dans chaque colonne et sur chaque diagonale. */
+let nombre_dans_colonne = [];
+let nombre_dans_diagonale_gauche = [];
+let nombre_dans_diagonale_droite = [];
+
+/* Pose la caméra de la ligne dans la colonne donnée et met les compteurs à jour. */
+function poser_camera(ligne, colonne) {
+    colonne_de[ligne] = colonne;
+    nombre_dans_colonne[colonne]++;
+    nombre_dans_diagonale_gauche[ligne + colonne]++;
+    nombre_dans_diagonale_droite[ligne - colonne + taille - 1]++;
+}
+
+/* Retire la caméra de la ligne et met les compteurs à jour. */
+function retirer_camera(ligne) {
+    const colonne = colonne_de[ligne];
+    nombre_dans_colonne[colonne]--;
+    nombre_dans_diagonale_gauche[ligne + colonne]--;
+    nombre_dans_diagonale_droite[ligne - colonne + taille - 1]--;
 }
 
 /* Nombre de caméras des AUTRES lignes qui attaquent la case (ligne, colonne). */
 function compter_conflits(ligne, colonne) {
-    let conflits = 0;
-    for (let l = 0; l < taille; l++) {
-        if (l !== ligne) {
-            const c = colonne_de[l];
-            if (c === colonne || valeur_absolue(c - colonne) === valeur_absolue(l - ligne)) {
-                conflits++;
-            }
-        }
+    let conflits = nombre_dans_colonne[colonne]
+                   + nombre_dans_diagonale_gauche[ligne + colonne]
+                   + nombre_dans_diagonale_droite[ligne - colonne + taille - 1];
+
+    /* Si la caméra de la ligne est sur cette case, elle s'est comptée elle-même
+       trois fois (sa colonne et ses deux diagonales) : on la retire. */
+    if (colonne_de[ligne] === colonne) {
+        conflits = conflits - 3;
     }
     return conflits;
 }
@@ -73,7 +89,9 @@ function deplacer_vers_meilleure_colonne(ligne) {
     }
 
     /* Égalité : on tire au hasard une des meilleures colonnes. */
-    colonne_de[ligne] = meilleures_colonnes[hasard.entier_au_hasard(nombre_meilleures)];
+    const nouvelle_colonne = meilleures_colonnes[hasard.entier_au_hasard(nombre_meilleures)];
+    retirer_camera(ligne);
+    poser_camera(ligne, nouvelle_colonne);
 }
 
 /*
@@ -94,9 +112,12 @@ function resoudre_minconflits(taille_parking, colonne_de_la_ligne) {
     hasard.initialiser_hasard(constantes.GRAINE);
 
     for (let essai = 0; essai < constantes.NOMBRE_MAX_ESSAIS; essai++) {
-        /* Placement complet au hasard : une caméra par ligne. */
+        /* Compteurs remis à zéro, puis placement complet au hasard. */
+        nombre_dans_colonne = new Array(taille_parking).fill(0);
+        nombre_dans_diagonale_gauche = new Array(2 * taille_parking - 1).fill(0);
+        nombre_dans_diagonale_droite = new Array(2 * taille_parking - 1).fill(0);
         for (let ligne = 0; ligne < taille; ligne++) {
-            colonne_de[ligne] = hasard.entier_au_hasard(taille);
+            poser_camera(ligne, hasard.entier_au_hasard(taille));
         }
 
         /* Réparation, tant qu'il reste des conflits et des déplacements autorisés. */
